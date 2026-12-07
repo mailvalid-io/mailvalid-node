@@ -110,7 +110,7 @@ export class MailValid {
     return this.request<VerifySingleResponse>("POST", "/verify/single", { email });
   }
 
-  /** Submit up to 10,000 emails for bulk verification. Credits are reserved on submission. */
+  /** Submit up to 100,000 emails (100 on the free plan) for bulk verification. Credits are reserved on submission. */
   async verifyBulk(emails: string[], webhookUrl?: string): Promise<BulkJobCreated> {
     return this.request<BulkJobCreated>("POST", "/verify/bulk", {
       emails,
