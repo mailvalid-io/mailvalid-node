@@ -31,7 +31,7 @@ console.log(finished.valid_count, finished.invalid_count);
 console.log(finished.results);
 ```
 
-Bulk jobs accept up to 10,000 emails per submission (fewer on lower-tier plans — see rate limits in the docs) and reserve credits on submission; unused credits are released once processing completes.
+Bulk jobs accept up to 100,000 emails per submission on paid plans (100 on the free plan — see [rate limits](https://mailvalid.io/docs/rate-limits)) and reserve credits on submission; unused credits are released once processing completes.
 
 ### Webhooks instead of polling
 
