@@ -54,8 +54,10 @@ export interface BulkJobStatus {
 
 export interface BulkJobListResponse {
   jobs: BulkJobStatus[];
+  total: number;
   page: number;
   page_size: number;
+  has_more: boolean;
 }
 
 export interface MailValidOptions {
@@ -105,7 +107,7 @@ export class MailValid {
     this.timeoutMs = options.timeoutMs ?? 5000;
   }
 
-  /** Verify a single email address. Costs 1 credit unless the result is cached or `unknown`. */
+  /** Verify a single email address. Costs 1 credit for valid, invalid, catch_all or do_not_mail results (cached or fresh); `unknown` is free. */
   async verify(email: string): Promise<VerifySingleResponse> {
     return this.request<VerifySingleResponse>("POST", "/verify/single", { email });
   }
